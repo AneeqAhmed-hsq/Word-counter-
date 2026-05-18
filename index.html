@@ -45,7 +45,22 @@
       min-height: 100vh;
       line-height: 1.6;
     }
-    
+
+    /* HEADER */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-inner {
+      max-width: 960px; margin: 0 auto;
+      height: 54px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-family: 'Lora', serif; font-size: 18px; font-weight: 700; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .hbadge { background: var(--accent-light); color: var(--accent); font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.3px; }
+
     /* MAIN */
     main { max-width: 960px; margin: 0 auto; padding: 36px 18px 60px; }
 
