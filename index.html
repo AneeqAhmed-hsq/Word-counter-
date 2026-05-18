@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Word Counter Online – Free Words Counter Tool | FreeMegaTools</title>
+  <meta name="description" content="Free online word counter tool. Count words, characters, sentences, paragraphs, reading time and keyword density instantly. Works as essay word counter, Urdu word counter, and website word counter."/>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --surface2: #f4f3ef;
+      --surface3: #eeedea;
+      --border: #e3e2dd;
+      --border2: #d4d2cc;
+      --accent: #16803c;
+      --accent2: #0f5f2d;
+      --accent-light: #f0fdf4;
+      --accent-mid: #dcfce7;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --orange: #c2410c;
+      --orange-light: #fff7ed;
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
+      --text: #111110;
+      --text2: #48473f;
+      --text3: #79786f;
+      --text4: #a8a79f;
+      --shadow: 0 1px 4px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+      --r: 12px;
+      --r-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    
+    /* MAIN */
+    main { max-width: 960px; margin: 0 auto; padding: 36px 18px 60px; }
+
+    /* HERO */
+    .hero { text-align: center; margin-bottom: 32px; }
+    .hero-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-mid); color: var(--accent2);
+      font-size: 12px; font-weight: 600; padding: 5px 14px;
+      border-radius: 20px; margin-bottom: 14px; letter-spacing: 0.3px;
+    }
+    .hero-chip svg { width: 13px; height: 13px; }
+    .hero h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(26px, 4.5vw, 38px);
+      font-weight: 700; letter-spacing: -0.5px;
+      color: var(--text); margin-bottom: 10px; line-height: 1.2;
+    }
+    .hero p { font-size: 15px; color: var(--text3); max-width: 500px; margin: 0 auto; }
+
+    /* STATS ROW */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px; margin-bottom: 18px;
+    }
+    @media(max-width:700px) { .stats-row { grid-template-columns: repeat(3, 1fr); } }
+    @media(max-width:420px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 12px 10px;
+      text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+    .stat-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(22,128,60,0.1); }
+    .stat-card .val {
+      font-family: 'DM Mono', monospace;
+      font-size: 22px; font-weight: 500;
+      color: var(--text); line-height: 1;
+      margin-bottom: 4px;
+      transition: color 0.15s;
+    }
+    .stat-card.active .val { color: var(--accent); }
+    .stat-card .lbl { font-size: 10.5px; color: var(--text4); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* EDITOR AREA */
+    .editor-wrap {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      transition: border-color 0.2s;
+    }
+    .editor-wrap:focus-within { border-color: var(--accent); }
+
+    .editor-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface2);
+      flex-wrap: wrap; gap: 8px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .toolbar-right { display: flex; align-items: center; gap: 6px; }
+
+    .lang-btn {
+      padding: 5px 12px; border-radius: 20px;
+      font-size: 12px; font-weight: 600;
+      border: 1.5px solid var(--border);
+      background: var(--surface); color: var(--text3);
+      cursor: pointer; transition: all 0.15s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .lang-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+    .lang-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+    .toolbar-btn {
+      display: flex; align-items: center; gap: 5px;
+      padding: 5px 12px; border-radius: var(--r-sm);
+      font-size: 12px; font-weight: 500;
+      border: 1.5px solid var(--border);
+      background: var(--surface); color: var(--text3);
+      cursor: pointer; transition: all 0.15s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .toolbar-btn:hover { background: var(--surface3); color: var(--text); }
+    .toolbar-btn svg { width: 13px; height: 13px; }
+    .toolbar-btn.danger:hover { border-color: #ef4444; color: #ef4444; background: #fef2f2; }
+
+    textarea {
+      width: 100%; min-height: 240px;
+      padding: 18px 20px;
+      border: none; outline: none; resize: vertical;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px; line-height: 1.75;
+      color: var(--text); background: var(--surface);
+      placeholder-color: var(--text4);
+    }
+    textarea::placeholder { color: var(--text4); }
+
+    /* PROGRESS BARS - social limits */
+    .limits-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px; margin-bottom: 18px;
+    }
+    .limit-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 12px 14px;
+    }
+    .limit-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+    .limit-name { font-size: 12px; font-weight: 600; color: var(--text2); }
+    .limit-count { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--text3); }
+    .limit-bar-bg { height: 5px; background: var(--surface3); border-radius: 5px; overflow: hidden; }
+    .limit-bar-fill { height: 100%; border-radius: 5px; transition: width 0.3s ease, background 0.3s; background: var(--accent); }
+    .limit-bar-fill.warn { background: #f59e0b; }
+    .limit-bar-fill.over { background: #ef4444; }
+    .limit-note { font-size: 10.5px; color: var(--text4); margin-top: 4px; }
+
+    /* PANELS GRID */
+    .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+    @media(max-width:600px) { .panels { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface2);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .panel-head-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .panel-head h3 { font-size: 13px; font-weight: 600; color: var(--text2); }
+    .panel-body { padding: 14px 16px; }
+
+    /* READING TIME */
+    .reading-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .reading-item { text-align: center; padding: 10px; background: var(--surface2); border-radius: var(--r-sm); }
+    .reading-item .rv { font-size: 20px; font-weight: 700; font-family: 'DM Mono', monospace; color: var(--text); }
+    .reading-item .rl { font-size: 11px; color: var(--text4); margin-top: 2px; }
+
+    /* KEYWORD DENSITY */
+    .kw-list { display: flex; flex-direction: column; gap: 7px; }
+    .kw-item { display: flex; align-items: center; gap: 8px; }
+    .kw-word { font-size: 13px; font-weight: 500; color: var(--text); min-width: 90px; font-family: 'DM Mono', monospace; }
+    .kw-bar-wrap { flex: 1; height: 6px; background: var(--surface3); border-radius: 6px; overflow: hidden; }
+    .kw-bar { height: 100%; border-radius: 6px; background: var(--accent); transition: width 0.4s ease; }
+    .kw-pct { font-size: 11px; color: var(--text4); min-width: 36px; text-align: right; font-family: 'DM Mono', monospace; }
+    .kw-empty { font-size: 13px; color: var(--text4); text-align: center; padding: 16px 0; }
+
+    /* READABILITY */
+    .grade-display {
+      text-align: center; padding: 10px 0;
+    }
+    .grade-score {
+      font-family: 'Lora', serif; font-size: 42px; font-weight: 700;
+      color: var(--accent); line-height: 1;
+    }
+    .grade-label { font-size: 13px; color: var(--text3); margin-top: 4px; }
+    .grade-level { font-size: 12px; font-weight: 600; color: var(--text2); margin-top: 8px; padding: 4px 14px; background: var(--accent-light); border-radius: 20px; display: inline-block; }
+
+    /* SENTENCE STATS */
+    .sent-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .sent-item { background: var(--surface2); border-radius: var(--r-sm); padding: 10px 12px; }
+    .sent-val { font-size: 18px; font-weight: 700; font-family: 'DM Mono', monospace; color: var(--text); }
+    .sent-lbl { font-size: 11px; color: var(--text4); margin-top: 2px; }
+
+    /* URDU PANEL */
+    .urdu-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r);
+      margin-bottom: 14px;
+      overflow: hidden;
+      display: none;
+    }
+    .urdu-panel.show { display: block; }
+    .urdu-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 16px; }
+    .urdu-stat { text-align: center; }
+    .urdu-val { font-size: 26px; font-weight: 700; font-family: 'DM Mono', monospace; color: var(--purple); }
+    .urdu-lbl { font-size: 12px; color: var(--text4); margin-top: 2px; }
+
+    /* COPY BTN */
+    .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .action-btn {
+      display: flex; align-items: center; gap: 7px;
+      padding: 10px 18px; border-radius: var(--r-sm);
+      font-size: 13px; font-weight: 600;
+      border: 1.5px solid var(--border);
+      cursor: pointer; transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .action-btn svg { width: 15px; height: 15px; }
+    .action-btn.primary { background: var(--accent); color: white; border-color: var(--accent); box-shadow: 0 3px 12px rgba(22,128,60,0.2); }
+    .action-btn.primary:hover { background: var(--accent2); }
+    .action-btn.secondary { background: var(--surface); color: var(--text2); }
+    .action-btn.secondary:hover { background: var(--surface2); color: var(--text); }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px;
+      background: #111; color: white;
+      padding: 10px 18px; border-radius: var(--r-sm);
+      font-size: 13px; font-weight: 500;
+      opacity: 0; transform: translateY(8px);
+      transition: all 0.25s; pointer-events: none; z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* EMPTY STATE */
+    .empty-kw { display: flex; flex-direction: column; align-items: center; padding: 20px 0; gap: 6px; }
+    .empty-kw svg { width: 28px; height: 28px; color: var(--text4); }
+    .empty-kw p { font-size: 13px; color: var(--text4); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">Free<span>Mega</span>Tools</a>
+    <span class="hbadge">FREE TOOL</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+      Word Counter Online
+    </div>
+    <h1>Free Words Counter &amp; Text Analyzer</h1>
+    <p>Count words, characters, sentences, reading time &amp; keyword density — instantly. Supports English, Urdu, and all languages.</p>
+  </div>
+
+  <!-- STAT CARDS -->
+  <div class="stats-row">
+    <div class="stat-card" id="sc-words"><div class="val" id="v-words">0</div><div class="lbl">Words</div></div>
+    <div class="stat-card" id="sc-chars"><div class="val" id="v-chars">0</div><div class="lbl">Characters</div></div>
+    <div class="stat-card" id="sc-chars-ns"><div class="val" id="v-chars-ns">0</div><div class="lbl">Chars (no space)</div></div>
+    <div class="stat-card" id="sc-sents"><div class="val" id="v-sents">0</div><div class="lbl">Sentences</div></div>
+    <div class="stat-card" id="sc-paras"><div class="val" id="v-paras">0</div><div class="lbl">Paragraphs</div></div>
+    <div class="stat-card" id="sc-lines"><div class="val" id="v-lines">0</div><div class="lbl">Lines</div></div>
+  </div>
+
+  <!-- EDITOR -->
+  <div class="editor-wrap">
+    <div class="editor-toolbar">
+      <div class="toolbar-left">
+        <span style="font-size:12px;font-weight:600;color:var(--text3);margin-right:4px;">Mode:</span>
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+        <button class="lang-btn" id="btn-ur" onclick="setLang('ur')">اردو (Urdu)</button>
+      </div>
+      <div class="toolbar-right">
+        <button class="toolbar-btn" onclick="pasteText()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+          Paste
+        </button>
+        <button class="toolbar-btn" onclick="copyText()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+        <button class="toolbar-btn danger" onclick="clearText()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3,6 5,6 21,6"/><path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2v2"/></svg>
+          Clear
+        </button>
+      </div>
+    </div>
+    <textarea id="mainText" placeholder="Type or paste your text here — word count updates instantly as you type...&#10;&#10;Supports English, Urdu, and all languages. Great for essays, blog posts, social media captions, and more." oninput="analyze()"></textarea>
+  </div>
+
+  <!-- URDU PANEL -->
+  <div class="urdu-panel" id="urduPanel">
+    <div class="panel-head">
+      <div class="panel-head-dot" style="background:var(--purple)"></div>
+      <h3>Urdu Word Counter — اردو ورڈ کاؤنٹر</h3>
+    </div>
+    <div class="urdu-stats">
+      <div class="urdu-stat"><div class="urdu-val" id="ur-words">0</div><div class="urdu-lbl">الفاظ (Words)</div></div>
+      <div class="urdu-stat"><div class="urdu-val" id="ur-chars">0</div><div class="urdu-lbl">حروف (Characters)</div></div>
+      <div class="urdu-stat"><div class="urdu-val" id="ur-lines">0</div><div class="urdu-lbl">سطریں (Lines)</div></div>
+    </div>
+  </div>
+
+  <!-- SOCIAL MEDIA LIMITS -->
+  <div class="limits-row">
+    <div class="limit-card">
+      <div class="limit-header"><span class="limit-name">Twitter / X</span><span class="limit-count" id="lc-twitter">0 / 280</span></div>
+      <div class="limit-bar-bg"><div class="limit-bar-fill" id="lb-twitter" style="width:0%"></div></div>
+      <div class="limit-note" id="ln-twitter">280 chars allowed</div>
+    </div>
+    <div class="limit-card">
+      <div class="limit-header"><span class="limit-name">Instagram</span><span class="limit-count" id="lc-ig">0 / 2200</span></div>
+      <div class="limit-bar-bg"><div class="limit-bar-fill" id="lb-ig" style="width:0%"></div></div>
+      <div class="limit-note" id="ln-ig">2,200 chars allowed</div>
+    </div>
+    <div class="limit-card">
+      <div class="limit-header"><span class="limit-name">Meta Description</span><span class="limit-count" id="lc-meta">0 / 160</span></div>
+      <div class="limit-bar-bg"><div class="limit-bar-fill" id="lb-meta" style="width:0%"></div></div>
+      <div class="limit-note" id="ln-meta">160 chars recommended</div>
+    </div>
+    <div class="limit-card">
+      <div class="limit-header"><span class="limit-name">SEO Title</span><span class="limit-count" id="lc-title">0 / 60</span></div>
+      <div class="limit-bar-bg"><div class="limit-bar-fill" id="lb-title" style="width:0%"></div></div>
+      <div class="limit-note" id="ln-title">60 chars recommended</div>
+    </div>
+    <div class="limit-card">
+      <div class="limit-header"><span class="limit-name">Facebook Post</span><span class="limit-count" id="lc-fb">0 / 500</span></div>
+      <div class="limit-bar-bg"><div class="limit-bar-fill" id="lb-fb" style="width:0%"></div></div>
+      <div class="limit-note" id="ln-fb">~500 chars optimal</div>
+    </div>
+    <div class="limit-card">
+      <div class="limit-header"><span class="limit-name">LinkedIn Post</span><span class="limit-count" id="lc-li">0 / 3000</span></div>
+      <div class="limit-bar-bg"><div class="limit-bar-fill" id="lb-li" style="width:0%"></div></div>
+      <div class="limit-note" id="ln-li">3,000 chars allowed</div>
+    </div>
+  </div>
+
+  <!-- PANELS -->
+  <div class="panels">
+
+    <!-- READING TIME -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-head-dot" style="background:var(--blue)"></div>
+        <h3>Reading &amp; Speaking Time</h3>
+      </div>
+      <div class="panel-body">
+        <div class="reading-grid">
+          <div class="reading-item">
+            <div class="rv" id="read-time">0 sec</div>
+            <div class="rl">📖 Reading Time</div>
+          </div>
+          <div class="reading-item">
+            <div class="rv" id="speak-time">0 sec</div>
+            <div class="rl">🎙️ Speaking Time</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- READABILITY -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-head-dot" style="background:var(--orange)"></div>
+        <h3>Readability Score</h3>
+      </div>
+      <div class="panel-body">
+        <div class="grade-display">
+          <div class="grade-score" id="grade-score">—</div>
+          <div class="grade-label">Flesch Reading Ease</div>
+          <div class="grade-level" id="grade-level">Type to analyze</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEYWORD DENSITY -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-head-dot" style="background:var(--accent)"></div>
+        <h3>Top Keywords</h3>
+      </div>
+      <div class="panel-body">
+        <div class="kw-list" id="kwList">
+          <div class="empty-kw">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <p>Start typing to see keywords</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SENTENCE STATS -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-head-dot" style="background:var(--purple)"></div>
+        <h3>Sentence Analysis</h3>
+      </div>
+      <div class="panel-body">
+        <div class="sent-grid">
+          <div class="sent-item"><div class="sent-val" id="avg-word-len">0</div><div class="sent-lbl">Avg word length</div></div>
+          <div class="sent-item"><div class="sent-val" id="avg-sent-len">0</div><div class="sent-lbl">Avg sentence length</div></div>
+          <div class="sent-item"><div class="sent-val" id="unique-words">0</div><div class="sent-lbl">Unique words</div></div>
+          <div class="sent-item"><div class="sent-val" id="longest-word">—</div><div class="sent-lbl">Longest word</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let currentLang = 'en';
+
+  const stopWords = new Set(['the','a','an','and','or','but','in','on','at','to','for','of','with','by','from','is','are','was','were','be','been','being','have','has','had','do','does','did','will','would','shall','should','may','might','must','can','could','that','this','these','those','i','you','he','she','it','we','they','me','him','her','us','them','my','your','his','its','our','their','what','which','who','when','where','how','not','no','so','if','as','up','out','about','into','than','then','them','there','here','also','just','been','more','some','any','all','each','both','few','many','such','its','own']);
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-ur').classList.toggle('active', lang === 'ur');
+    const ta = document.getElementById('mainText');
+    if (lang === 'ur') {
+      ta.setAttribute('dir', 'rtl');
+      ta.placeholder = 'یہاں اپنا متن ٹائپ کریں یا پیسٹ کریں — الفاظ کی تعداد فوری طور پر اپ ڈیٹ ہوگی...';
+      document.getElementById('urduPanel').classList.add('show');
+    } else {
+      ta.setAttribute('dir', 'ltr');
+      ta.placeholder = 'Type or paste your text here — word count updates instantly as you type...\n\nSupports English, Urdu, and all languages. Great for essays, blog posts, social media captions, and more.';
+      document.getElementById('urduPanel').classList.remove('show');
+    }
+    analyze();
+  }
+
+  function analyze() {
+    const text = document.getElementById('mainText').value;
+    const chars = text.length;
+    const charsNoSpace = text.replace(/\s/g, '').length;
+    const lines = text === '' ? 0 : text.split('\n').length;
+
+    // Words
+    const words = text.trim() === '' ? [] : text.trim().split(/\s+/).filter(w => w.length > 0);
+    const wordCount = words.length;
+
+    // Sentences
+    const sentences = text.trim() === '' ? [] : text.split(/[.!?؟۔]+/).filter(s => s.trim().length > 0);
+    const sentCount = sentences.length;
+
+    // Paragraphs
+    const paras = text.trim() === '' ? 0 : text.split(/\n\s*\n/).filter(p => p.trim().length > 0).length || (text.trim() ? 1 : 0);
+
+    // Update main stats
+    setVal('v-words', wordCount);
+    setVal('v-chars', chars);
+    setVal('v-chars-ns', charsNoSpace);
+    setVal('v-sents', sentCount);
+    setVal('v-paras', paras);
+    setVal('v-lines', lines);
+
+    // Highlight active
+    ['sc-words','sc-chars','sc-chars-ns','sc-sents','sc-paras','sc-lines'].forEach(id => {
+      document.getElementById(id).classList.toggle('active', wordCount > 0);
+    });
+
+    // Reading time (200 wpm reading, 130 wpm speaking)
+    const readSec = Math.round((wordCount / 200) * 60);
+    const speakSec = Math.round((wordCount / 130) * 60);
+    document.getElementById('read-time').textContent = formatTime(readSec);
+    document.getElementById('speak-time').textContent = formatTime(speakSec);
+
+    // Sentence analysis
+    const avgWordLen = wordCount > 0 ? (words.reduce((a,w) => a + w.replace(/[^a-zA-Z\u0600-\u06FF]/g,'').length, 0) / wordCount).toFixed(1) : 0;
+    const avgSentLen = sentCount > 0 ? (wordCount / sentCount).toFixed(1) : 0;
+    const uniqueWords = new Set(words.map(w => w.toLowerCase().replace(/[^a-zA-Z\u0600-\u06FF]/g,''))).size;
+    const longest = wordCount > 0 ? words.reduce((a,b) => a.length > b.length ? a : b, '').replace(/[^a-zA-Z\u0600-\u06FF]/g,'').substring(0,12) : '—';
+
+    document.getElementById('avg-word-len').textContent = avgWordLen;
+    document.getElementById('avg-sent-len').textContent = avgSentLen;
+    document.getElementById('unique-words').textContent = uniqueWords;
+    document.getElementById('longest-word').textContent = longest || '—';
+
+    // Readability (Flesch)
+    if (wordCount > 10 && sentCount > 0) {
+      const syllables = words.reduce((a, w) => a + countSyllables(w), 0);
+      const fre = Math.round(206.835 - 1.015 * (wordCount / sentCount) - 84.6 * (syllables / wordCount));
+      const score = Math.max(0, Math.min(100, fre));
+      document.getElementById('grade-score').textContent = score;
+      document.getElementById('grade-score').style.color = score > 60 ? 'var(--accent)' : score > 30 ? 'var(--orange)' : '#dc2626';
+      document.getElementById('grade-level').textContent = gradeLabel(score);
+    } else {
+      document.getElementById('grade-score').textContent = '—';
+      document.getElementById('grade-level').textContent = 'Type to analyze';
+    }
+
+    // Keywords
+    updateKeywords(words);
+
+    // Social limits
+    updateLimit('twitter', chars, 280);
+    updateLimit('ig', chars, 2200);
+    updateLimit('meta', chars, 160);
+    updateLimit('title', chars, 60);
+    updateLimit('fb', chars, 500);
+    updateLimit('li', chars, 3000);
+
+    // Urdu panel
+    if (currentLang === 'ur') {
+      document.getElementById('ur-words').textContent = wordCount;
+      document.getElementById('ur-chars').textContent = chars;
+      document.getElementById('ur-lines').textContent = lines;
+    }
+  }
+
+  function setVal(id, val) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val.toLocaleString ? val.toLocaleString() : val;
+  }
+
+  function formatTime(sec) {
+    if (sec < 60) return sec + ' sec';
+    const m = Math.floor(sec / 60), s = sec % 60;
+    return s > 0 ? m + ' min ' + s + ' sec' : m + ' min';
+  }
+
+  function countSyllables(word) {
+    word = word.toLowerCase().replace(/[^a-z]/g, '');
+    if (!word) return 1;
+    const matches = word.match(/[aeiouy]+/g);
+    let count = matches ? matches.length : 1;
+    if (word.endsWith('e') && count > 1) count--;
+    return Math.max(1, count);
+  }
+
+  function gradeLabel(score) {
+    if (score >= 90) return '5th Grade — Very Easy';
+    if (score >= 80) return '6th Grade — Easy';
+    if (score >= 70) return '7th Grade — Fairly Easy';
+    if (score >= 60) return '8th-9th Grade — Standard';
+    if (score >= 50) return '10th-12th Grade — Fairly Hard';
+    if (score >= 30) return 'College Level — Hard';
+    return 'Professional — Very Hard';
+  }
+
+  function updateKeywords(words) {
+    const freq = {};
+    words.forEach(w => {
+      const clean = w.toLowerCase().replace(/[^a-zA-Z\u0600-\u06FF]/g, '');
+      if (clean.length > 2 && !stopWords.has(clean)) {
+        freq[clean] = (freq[clean] || 0) + 1;
+      }
+    });
+    const sorted = Object.entries(freq).sort((a,b) => b[1]-a[1]).slice(0, 8);
+    const total = words.length || 1;
+    const container = document.getElementById('kwList');
+
+    if (!sorted.length) {
+      container.innerHTML = `<div class="empty-kw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><p>Start typing to see keywords</p></div>`;
+      return;
+    }
+
+    const maxCount = sorted[0][1];
+    container.innerHTML = sorted.map(([word, count]) => {
+      const pct = ((count / total) * 100).toFixed(1);
+      const barW = Math.round((count / maxCount) * 100);
+      return `<div class="kw-item">
+        <span class="kw-word">${word}</span>
+        <div class="kw-bar-wrap"><div class="kw-bar" style="width:${barW}%"></div></div>
+        <span class="kw-pct">${pct}%</span>
+      </div>`;
+    }).join('');
+  }
+
+  function updateLimit(key, chars, max) {
+    const pct = Math.min(100, (chars / max) * 100);
+    const fill = document.getElementById('lb-' + key);
+    const count = document.getElementById('lc-' + key);
+    const note = document.getElementById('ln-' + key);
+    if (!fill) return;
+    fill.style.width = pct + '%';
+    fill.className = 'limit-bar-fill' + (pct > 100 ? ' over' : pct > 80 ? ' warn' : '');
+    count.textContent = chars + ' / ' + max.toLocaleString();
+    const rem = max - chars;
+    note.textContent = rem >= 0 ? rem + ' chars remaining' : Math.abs(rem) + ' chars over limit';
+  }
+
+  async function pasteText() {
+    try {
+      const txt = await navigator.clipboard.readText();
+      document.getElementById('mainText').value = txt;
+      analyze();
+      showToast('Text pasted!');
+    } catch { showToast('Allow clipboard permission to paste'); }
+  }
+
+  function copyText() {
+    const txt = document.getElementById('mainText').value;
+    if (!txt) return showToast('Nothing to copy');
+    navigator.clipboard.writeText(txt).then(() => showToast('Text copied!'));
+  }
+
+  function clearText() {
+    document.getElementById('mainText').value = '';
+    analyze();
+    showToast('Cleared!');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // Init
+  analyze();
+</script>
+</body>
+</html>
